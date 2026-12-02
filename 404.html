@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0f0b">
+  <title>Страница не найдена — Киностудия Москва</title>
+  <link rel="icon" href="/animals-brand-48.png" type="image/png" sizes="48x48">
+  <style>
+    @font-face {
+      font-family: "Cera Pro";
+      src: url("/seo-assets/e4d81f683a7a56b06e94.woff") format("woff");
+      font-weight: 300;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Cera Pro";
+      src: url("/seo-assets/f8084cbc8c60eb4481e8.woff") format("woff");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Belozersk;
+      src: url("/seo-assets/f9d3b7fd0845e3368933.woff") format("woff");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: dark;
+      --gold: #c9a84c;
+      --text: #f5f0e8;
+      --background: #0a0f0b;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-block-size: 100vh;
+      min-block-size: 100svh;
+      margin: 0;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background: var(--background);
+      color: var(--text);
+      font-family: "Cera Pro", Arial, sans-serif;
+      font-weight: 300;
+    }
+
+    header {
+      padding: 14px 36px;
+      border-block-end: 1px solid rgb(255 255 255 / 7%);
+      background: #0a0a0a;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-decoration: none;
+      text-transform: uppercase;
+      vertical-align: top;
+    }
+
+    .brand img {
+      display: block;
+    }
+
+    main {
+      display: grid;
+      place-items: center;
+      padding: 58px 24px 92px;
+      background: radial-gradient(ellipse at 50% 32%, #1d2118 0%, var(--background) 64%);
+    }
+
+    .message {
+      max-inline-size: 42rem;
+      text-align: center;
+    }
+
+    .error-code {
+      margin: 0 0 24px;
+      color: var(--gold);
+      font-size: clamp(88px, 18vw, 196px);
+      font-weight: 300;
+      line-height: 0.88;
+      letter-spacing: -0.07em;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--text);
+      font-family: Belozersk, Georgia, serif;
+      font-size: clamp(30px, 6vw, 60px);
+      font-weight: 400;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .detail {
+      margin: 20px 0 0;
+      color: #bfbfb5;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 28px;
+      margin-block-start: 34px;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 46px;
+      padding-inline: 20px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .links .home {
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--background);
+    }
+
+    .links .home:hover {
+      background: #e0c070;
+      border-color: #e0c070;
+    }
+
+    .links .portfolio {
+      padding-inline: 4px;
+    }
+
+    .links .portfolio:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 18px;
+      }
+
+      .brand img {
+        inline-size: 32px;
+        block-size: 32px;
+      }
+
+      main {
+        padding-block: 48px 72px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="Киностудия Москва — главная">
+      <img src="/animals-brand-180.png" width="36" height="36" alt="">
+      <span>Киностудия Москва</span>
+    </a>
+  </header>
+  <main>
+    <div class="message">
+      <p class="error-code" aria-hidden="true">404</p>
+      <h1>Страница не найдена</h1>
+      <p class="detail">Возможно, ссылка устарела или в адресе опечатка.</p>
+      <nav class="links" aria-label="Куда перейти">
+        <a class="home" href="/">На главную</a>
+        <a class="portfolio" href="/#portfolio">Смотреть работы</a>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>
