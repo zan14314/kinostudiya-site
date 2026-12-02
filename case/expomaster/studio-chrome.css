@@ -1,0 +1,449 @@
+/* Header, contact block, footer and privacy styles from the studio homepage. */
+:where(.studio-header, .header-mobile-nav, #contacts, .studio-footer, #privacy-modal) {
+  --gold: #C9A84C;
+  --gold-30: rgba(201,168,76,0.3);
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --white-60: rgba(255,255,255,0.6);
+  --white-50: rgba(255,255,255,0.5);
+  --white-20: rgba(255,255,255,0.2);
+  --white-10: rgba(255,255,255,0.1);
+  --white-5: rgba(255,255,255,0.05);
+}
+
+:where(.studio-header, .header-mobile-nav, #contacts, .studio-footer, #privacy-modal) * {
+  margin: 0;
+  padding: 0;
+}
+
+body.studio-overlay-open {
+  overflow: hidden;
+}
+
+:where(.studio-header, .header-mobile-nav, #contacts, .studio-footer, #privacy-modal) :focus-visible {
+  outline: 2px solid #C9A84C;
+  outline-offset: 3px;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Alumni Sans";
+  font-weight: 400;
+  src: url("/seo-assets/95b2f2b636941650c0e4.woff") format("woff");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Bella Script CYR";
+  font-weight: 400;
+  src: url("/seo-assets/e4b12abcdb68e929bc5b.woff") format("woff");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Studio Belozersk";
+  font-weight: 400;
+  src: url("/seo-assets/f9d3b7fd0845e3368933.woff") format("woff");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Cera Pro";
+  font-weight: 700;
+  src: url("/seo-assets/f8084cbc8c60eb4481e8.woff") format("woff");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Cera Pro";
+  font-weight: 300;
+  src: url("/seo-assets/e4d81f683a7a56b06e94.woff") format("woff");
+}
+
+.studio-header {
+  position: fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 36px;
+  background:rgba(10,10,10,0.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:0.75px solid rgba(255,255,255,0.06);
+}
+
+.header-logo {
+  display:flex;
+  align-items:center;
+  text-decoration:none;
+  flex-shrink:0;
+}
+
+.header-logo svg, .header-logo img {
+  width:36px;
+  height:36px;
+}
+
+.header-nav {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex-wrap:nowrap;
+}
+
+.header-nav a {
+  font-family:"Cera Pro",sans-serif;
+  font-weight:400;
+  font-size:11px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.75);
+  text-decoration:none;
+  padding:6px 10px;
+  transition:color .25s;
+  white-space:nowrap;
+}
+
+.header-nav a:hover {
+  color:#fff;
+}
+
+.header-nav a.nav-cta {
+  color:#C9A84C;
+  font-weight:700;
+}
+
+.header-nav a.nav-cta:hover {
+  color:#e0c070;
+}
+
+.header-burger {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  background:none;
+  border:none;
+  padding:4px;
+}
+
+.header-burger span {
+  display:block;
+  width:24px;
+  height:1.5px;
+  background:#fff;
+  transition:.3s;
+}
+
+.header-mobile-nav {
+  display:none;
+  position:fixed;
+  inset:0;
+  top:64px;
+  z-index:99;
+  background:rgba(10,10,10,0.97);
+  backdrop-filter:blur(16px);
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:28px;
+}
+
+.header-mobile-nav.open {
+  display:flex;
+}
+
+.header-mobile-nav a {
+  font-family:"Cera Pro",sans-serif;
+  font-weight:400;
+  font-size:15px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.8);
+  text-decoration:none;
+}
+
+.header-mobile-nav a:hover {
+  color:#fff;
+}
+
+.header-mobile-nav a.nav-cta {
+  color:#C9A84C;
+  font-weight:700;
+}
+
+@media (max-width:1100px) {
+  .header-nav {
+    display:none;
+  }
+
+  .header-burger {
+    display:flex;
+  }
+}
+
+#contacts .container, .studio-footer .container {
+  max-width:1156px;
+  margin:0 auto;
+  padding:0 24px;
+}
+
+#contacts .section-title {
+  font-family:"Alumni Sans",sans-serif;
+  font-weight:400;
+  font-size:clamp(36px,4vw,60px);
+  line-height:1.08;
+  letter-spacing:6px;
+  text-transform:uppercase;
+}
+
+#contacts {
+  padding:96px 0;
+  background:var(--black);
+  border-top:.75px solid var(--white-5);
+}
+
+.contacts-inner {
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:80px;
+}
+
+@media (max-width:768px) {
+  .contacts-inner {
+    grid-template-columns:1fr;
+    gap:56px;
+  }
+}
+
+.contacts-text .section-title,
+.contacts-social .section-title {
+  color:var(--white);
+  margin-bottom:24px;
+}
+
+.contacts-text p,
+.contacts-social p {
+  font-family:"Cera Pro",sans-serif;
+  font-size:14px;
+  line-height:1.85;
+  color:var(--white-60);
+  margin-bottom:40px;
+}
+
+.contacts-links {
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.contact-link {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  font-family:"Cera Pro",sans-serif;
+  font-size:14px;
+  color:var(--white-60);
+  text-decoration:none;
+  transition:color .3s;
+}
+
+.contact-link:hover {
+  color:var(--gold);
+}
+
+.contact-link-icon {
+  width:36px;
+  height:36px;
+  border:.75px solid var(--white-10);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:border-color .3s, background .3s;
+}
+
+.contact-link:hover .contact-link-icon {
+  border-color:var(--gold-30);
+  background:rgba(201,168,76,.05);
+}
+
+.contact-link-icon svg {
+  width:16px;
+  height:16px;
+  stroke:currentColor;
+  fill:none;
+}
+
+.studio-footer {
+  background:var(--black);
+  border-top:.75px solid var(--white-5);
+  padding:40px 0;
+}
+
+.footer-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.footer-logo-text {
+  font-family:"Alumni Sans",sans-serif;
+  font-size:18px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--white-50);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.footer-copy {
+  font-family:"Cera Pro",sans-serif;
+  font-size:11px;
+  letter-spacing:1px;
+  color:var(--white-20);
+}
+
+.footer-tagline {
+  font-family:"Bella Script CYR",cursive;
+  font-size:24px;
+  color:var(--gold);
+  opacity:.6;
+  font-weight:400;
+}
+
+@media (max-width:768px) {
+  .contacts-inner {
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+
+  .footer-inner {
+    flex-direction:column;
+    gap:16px;
+    text-align:center;
+  }
+
+  .studio-header {
+    mix-blend-mode:normal;
+    background:rgba(10,10,10,.8);
+    backdrop-filter:blur(8px);
+  }
+}
+
+@media (max-width: 768px) {
+  .studio-header {
+    padding:12px 18px !important;
+    background:rgba(10,10,10,.92) !important;
+    mix-blend-mode:normal !important;
+    backdrop-filter:blur(12px) !important;
+    -webkit-backdrop-filter:blur(12px) !important;
+  }
+
+  .header-logo svg, .header-logo img {
+    width:32px;
+    height:32px;
+  }
+
+  .header-mobile-nav {
+    top:58px;
+    justify-content:flex-start;
+    padding:44px 20px 32px;
+    gap:22px;
+    overflow-y:auto;
+  }
+
+  #contacts .container, .studio-footer .container {
+    padding:0 20px;
+  }
+
+  #contacts .section-title {
+    font-size:clamp(30px, 7.7vw, 38px);
+    letter-spacing:3px;
+    line-height:1.02;
+    overflow-wrap:anywhere;
+  }
+
+  #contacts {
+    padding-top:40px !important;
+    padding-bottom:40px !important;
+  }
+
+  #contacts a[style*="inline-flex"] {
+    width:auto;
+    max-width:100%;
+    min-height:44px;
+  }
+
+  .contacts-inner {
+    max-width:none;
+  }
+
+  .contacts-text p,
+  .contacts-social p {
+    margin-bottom:28px;
+  }
+
+  .contact-link {
+    align-items:flex-start;
+    min-width:0;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+
+  .contact-link-icon {
+    margin-top:-6px;
+  }
+
+  .footer-inner {
+    align-items:center;
+  }
+
+  .footer-logo-text {
+    justify-content:center;
+    flex-wrap:wrap;
+    line-height:1.1;
+  }
+
+  #privacy-modal > div {
+    width:calc(100% - 32px) !important;
+    margin:24px auto !important;
+    padding:34px 20px !important;
+  }
+
+  #privacy-modal .privacy-title {
+    font-size:24px !important;
+    letter-spacing:2px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #contacts .section-title {
+    letter-spacing:2.4px;
+  }
+}
+
+@media (max-width:768px) {
+  .contacts-text .section-title {
+    margin-bottom:18px;
+  }
+
+  .contacts-text p {
+    font-size:14px;
+    line-height:1.65;
+  }
+
+  .footer-logo-text {
+    font-size:16px;
+    letter-spacing:2px;
+  }
+}
+
+#contacts .section-title, #contacts .section-title span {
+  font-family: 'Studio Belozersk', serif !important;
+}
