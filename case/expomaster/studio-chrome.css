@@ -20,6 +20,10 @@ body.studio-overlay-open {
   overflow: hidden;
 }
 
+body.studio-overlay-open #cookie-choice {
+  visibility: hidden;
+}
+
 :where(.studio-header, .header-mobile-nav, #contacts, .studio-footer, #privacy-modal) :focus-visible {
   outline: 2px solid #C9A84C;
   outline-offset: 3px;

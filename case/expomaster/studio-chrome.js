@@ -4,7 +4,7 @@ const mobileViewport = window.matchMedia('(max-width: 1100px)');
 const privacyModal = document.getElementById('privacy-modal');
 const privacyLink = document.querySelector('[data-open-privacy]');
 const privacyClose = document.querySelector('[data-close-privacy]');
-const pageSections = document.querySelectorAll('body > :not(script, #privacy-modal)');
+let privacyTrigger = privacyLink;
 
 function setMenu(open) {
   mobileNav.classList.toggle('open', open);
@@ -12,18 +12,22 @@ function setMenu(open) {
   menuButton.setAttribute('aria-expanded', String(open));
 }
 
-function setPrivacy(open) {
+function setPrivacy(open, trigger = privacyLink) {
   if (open) {
+    privacyTrigger = trigger;
     setMenu(false);
   }
   privacyModal.style.display = open ? 'block' : 'none';
   privacyModal.setAttribute('aria-hidden', String(!open));
   document.body.classList.toggle('studio-overlay-open', open);
-  pageSections.forEach((section) => {
+  document.querySelectorAll('body > :not(script, #privacy-modal)').forEach((section) => {
     section.inert = open;
   });
-  (open ? privacyClose : privacyLink).focus();
+  (open ? privacyClose : privacyTrigger).focus();
 }
+
+// The site's cookie prompt calls this when its privacy link is activated.
+window.openPrivacy = () => setPrivacy(true, document.getElementById('cookie-policy') ?? privacyLink);
 
 menuButton.addEventListener('click', () => {
   setMenu(!mobileNav.classList.contains('open'));
