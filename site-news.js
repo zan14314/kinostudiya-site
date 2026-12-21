@@ -7,19 +7,32 @@
     if (text) element.textContent = text;
     return element;
   }
-  try {
-    let response;
-    let liveNews = false;
-    try {
-      response = await fetch('https://test.filmstudio.moscow/news.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
-      if (!response.ok) throw new Error('Live news unavailable');
-      liveNews = true;
-    } catch (_) {
-      response = await fetch(new URL('news.json', document.baseURI), { cache: 'no-store' });
-    }
+  const feedBase = new URL('https://tenders.filmstudio.moscow/kinonews/');
+  async function loadFeed(base) {
+    const response = await fetch(new URL('news.json', base), {
+      cache: 'no-store',
+      credentials: 'omit',
+      signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(8000) : undefined
+    });
     if (!response.ok) throw new Error('News response ' + response.status);
-    const items = await response.json();
-    if (!Array.isArray(items)) throw new Error('Invalid news data');
+    const rows = await response.json();
+    if (!Array.isArray(rows) || !rows.every(row =>
+      row && ['id', 'title', 'category', 'date', 'description', 'url', 'image']
+        .every(key => typeof row[key] === 'string') &&
+      /^(?:news-media\/[a-f0-9]{32}\.jpg|news-[a-z0-9-]+\.(?:jpg|png))$/.test(row.image) &&
+      /^https?:\/\//i.test(row.url)
+    )) throw new Error('Invalid news data');
+    return rows;
+  }
+  try {
+    let base = feedBase;
+    let items;
+    try {
+      items = await loadFeed(base);
+    } catch (_) {
+      base = document.baseURI;
+      items = await loadFeed(base);
+    }
     const fragment = document.createDocumentFragment();
     items.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
     for (const item of items) {
@@ -38,9 +51,12 @@
       photo.decoding = 'async';
       photo.width = 900;
       photo.height = 900;
-      const imageUrl = new URL(item.image, liveNews && item.image.startsWith('news-media/') ? 'https://test.filmstudio.moscow/' : document.baseURI);
-      imageUrl.searchParams.set('v', '20261008');
-      photo.src = imageUrl.href;
+      if (base === feedBase) {
+        photo.addEventListener('error', () => {
+          photo.src = new URL(item.image, document.baseURI).href;
+        }, { once: true });
+      }
+      photo.src = new URL(item.image, base).href;
       photo.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover';
       image.append(photo);
       const meta = node('div', 'news-meta-row');
